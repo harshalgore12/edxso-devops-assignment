@@ -1,0 +1,54 @@
+=== Reset test data ===
+OK
+UPDATE 0
+UPDATE 1
+=== Environment: 2 vCPU, 7.6Gi RAM, workers=1 ===
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /t/load.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 50 max VUs, 10m30s max duration (incl. graceful stop):
+              * burst: 1 iterations for each of 50 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 50      93.038022/s
+    checks_succeeded...: 100.00% 50 out of 50
+    checks_failed......: 0.00%   0 out of 50
+
+    ✓ job accepted (202)
+
+    HTTP
+    http_req_duration..............: avg=428.63ms min=283.46ms med=455.61ms max=525.18ms p(90)=514.42ms p(95)=520.69ms
+      { expected_response:true }...: avg=428.63ms min=283.46ms med=455.61ms max=525.18ms p(90)=514.42ms p(95)=520.69ms
+    http_req_failed................: 0.00% 0 out of 50
+    http_reqs......................: 50    93.038022/s
+
+    EXECUTION
+    iteration_duration.............: avg=432.87ms min=286.79ms med=457.54ms max=527.33ms p(90)=519ms    p(95)=521.89ms
+    iterations.....................: 50    93.038022/s
+
+    NETWORK
+    data_received..................: 12 kB 22 kB/s
+    data_sent......................: 10 kB 19 kB/s
+
+
+
+
+running (00m00.5s), 00/50 VUs, 50 complete and 0 interrupted iterations
+burst ✓ [ 100% ] 50 VUs  00m00.5s/10m0s  50/50 iters, 1 per VU
+=== Queue behaviour over 5 minutes ===
+minute 1: done=0 running=1 queued=49
+minute 2: done=1 running=1 queued=48
+minute 3: done=2 running=1 queued=47
+minute 4: done=3 running=1 queued=46
+minute 5: done=4 running=1 queued=45
