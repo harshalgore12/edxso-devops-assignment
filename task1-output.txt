@@ -1,0 +1,36 @@
+
+[1;36m=== 1. Containers ===[0m
+SERVICE   STATUS
+api       Up 36 minutes
+db        Up 36 minutes
+reaper    Up 36 minutes
+redis     Up 36 minutes
+worker    Up 36 minutes
+
+[1;36m=== 2. Balance before ===[0m
+{"user":"alice","credits":97,"reserved":0}
+
+[1;36m=== 3. Normal job ===[0m
+{"job_id":"65ef71f0-cd57-4dba-90cf-44ffac8d96a3"}
+
+[1;36m=== 4. Failing job ===[0m
+{"job_id":"a399f384-e22f-40ae-a0df-bb021fdca7ea"}
+
+[1;36m=== 5. Same request twice (same job_id) ===[0m
+{"job_id":"e5e31b75-c131-417e-a114-6d925044c31c"}
+{"job_id":"e5e31b75-c131-417e-a114-6d925044c31c"}
+
+[1;36m=== 6. Credits held ===[0m
+{"user":"alice","credits":97,"reserved":3}
+
+[1;36m=== Waiting for jobs (up to 8 min) ===[0m
+...............................
+
+[1;36m=== 7. Normal job result ===[0m
+{"status":"done","attempts":1,"error":null}
+
+[1;36m=== 8. Failed job result ===[0m
+{"status":"failed","attempts":3,"error":"simulated failure"}
+
+[1;36m=== 9. Balance after (2 less than before) ===[0m
+{"user":"alice","credits":95,"reserved":0}
