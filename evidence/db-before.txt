@@ -1,0 +1,5 @@
+login, superuser -> [('postgres', True)]
+users visible without API key -> [(2,)]
+jobs visible without API key -> [(113,)]
+give myself credits -> ALLOWED
+delete jobs -> ALLOWED

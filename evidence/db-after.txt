@@ -1,0 +1,5 @@
+login, superuser -> [('studio_api', False)]
+users visible without API key -> [(0,)]
+jobs visible without API key -> [(0,)]
+give myself credits -> BLOCKED: permission denied for table users
+delete jobs -> BLOCKED: permission denied for table jobs
