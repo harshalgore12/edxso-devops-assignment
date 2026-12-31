@@ -1,0 +1,9 @@
+Alice reads her job: 200
+Bob reads Alice job: 404
+Wrong key: 401
+Public /metrics: 404
+Public /docs: 404
+Public /openapi.json: 404
+100 rapid requests:
+     20 200
+     80 429
