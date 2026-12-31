@@ -1,0 +1,41 @@
+groups:
+- name: studio
+  rules:
+  - alert: FrontendCannotReachAPI
+    expr: 'frontend_check_success == 0'
+    for: 1m
+    labels: {severity: critical}
+    annotations: {action: 'Check FRONTEND_API_URL and roll back the last deploy'}
+  - alert: ApiDown
+    expr: 'up{job="api"} == 0'
+    for: 1m
+    labels: {severity: critical}
+    annotations: {action: 'docker compose logs api, then restart or roll back'}
+  - alert: NoWorkers
+    expr: 'rq_workers == 0'
+    for: 1m
+    labels: {severity: critical}
+    annotations: {action: 'docker compose up -d worker and check its logs'}
+  - alert: JobsFailing
+    expr: 'delta(jobs_by_status{status="failed"}[5m]) > 0'
+    for: 0m
+    labels: {severity: warning}
+    annotations: {action: 'Search worker logs by job_id'}
+  - alert: QueueBacklog
+    expr: 'queue_length > 20'
+    for: 2m
+    labels: {severity: warning}
+    annotations: {action: 'Scale workers with --scale worker=N'}
+  - alert: HighErrorRate
+    expr: 'sum(rate(http_requests_total{status=~"5.."}[5m])) / sum(rate(http_requests_total[5m])) > 0.05'
+    for: 2m
+    labels: {severity: critical}
+    annotations: {action: 'Check API logs and the last deploy'}
+  - alert: AuthFailures
+    expr: 'sum(increase(http_requests_total{status="401"}[1m])) > 20'
+    labels: {severity: warning}
+    annotations: {action: 'Check nginx logs for the source IP, block it, rotate keys if needed'}
+  - alert: AbnormalVolume
+    expr: 'sum(increase(http_requests_total[1m])) > 120'
+    labels: {severity: warning}
+    annotations: {action: 'Check nginx logs for scraping and tighten the rate limit'}
